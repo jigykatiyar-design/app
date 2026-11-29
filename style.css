@@ -102,16 +102,69 @@ button.danger { background: #dc2626; }
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
-.note h3 { margin: 0 0 6px; }
-.note p { margin: 0 0 8px; white-space: pre-wrap; }
-.note small { display: block; color: #6b7280; margin-bottom: 8px; }
-.note .buttons button { padding: 6px 12px; }
+/* ---------- Note cards (2 square boxes per row) ---------- */
+#notes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.note {
+  background: white;
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.note h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note small {
+  display: block;
+  color: #6b7280;
+  font-size: 11px;
+  margin-top: auto;
+  margin-bottom: 6px;
+}
+
+.note .buttons {
+  gap: 6px;
+}
+
+.note .buttons button {
+  padding: 5px 10px;
+  font-size: 12px;
+}
 
 .empty {
+  grid-column: 1 / -1;
   text-align: center;
   color: #6b7280;
   margin-top: 40px;
 }
+
 
 /* ---------- Bottom sheet editor ---------- */
 .sheet {
