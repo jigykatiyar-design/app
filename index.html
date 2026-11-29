@@ -2,31 +2,47 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>My Notes</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
+  <!-- Top app bar -->
+  <header class="appbar">
     <h1>My Notes</h1>
+  </header>
 
-    <!-- Search box -->
+  <main class="app">
     <input id="search" type="search" placeholder="Search notes...">
+    <div id="notes"></div>
+  </main>
 
-    <!-- Add / edit form -->
-    <div class="editor">
+  <!-- Floating add button -->
+  <button id="fab" aria-label="New note">+</button>
+
+  <!-- Editor (slides up like a bottom sheet) -->
+  <div id="sheet" class="sheet hidden">
+    <div class="sheet-box">
       <input id="title" placeholder="Title">
       <textarea id="content" placeholder="Write your note..."></textarea>
       <div class="buttons">
         <button id="saveBtn">Add Note</button>
-        <button id="cancelBtn" class="secondary hidden">Cancel</button>
+        <button id="cancelBtn" class="secondary">Cancel</button>
       </div>
     </div>
-
-    <!-- Notes appear here -->
-    <div id="notes"></div>
   </div>
 
   <script src="script.js"></script>
+  <script>
+    // Register the service worker so the app is installable and works offline
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
 </body>
 </html>

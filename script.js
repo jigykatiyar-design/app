@@ -1,4 +1,7 @@
+const fab = document.getElementById("fab");
+const sheet = document.getElementById("sheet");
 // ---------- 1. Grab elements from the page ----------
+
 const searchInput = document.getElementById("search");
 const titleInput = document.getElementById("title");
 const contentInput = document.getElementById("content");
@@ -116,9 +119,7 @@ function startEdit(id) {
   editingId = id;
 
   saveBtn.textContent = "Update Note";
-  cancelBtn.classList.remove("hidden");
-  titleInput.focus();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  openSheet();
 }
 
 // ---------- 7. Delete a note ----------
@@ -142,14 +143,25 @@ function resetForm() {
   contentInput.value = "";
   editingId = null;
   saveBtn.textContent = "Add Note";
-  cancelBtn.classList.add("hidden");
+  sheet.classList.add("hidden");
 }
-
+function openSheet() {
+  sheet.classList.remove("hidden");
+  titleInput.focus();
+}
 // ---------- 9. Connect buttons and events ----------
 saveBtn.addEventListener("click", saveNote);
 cancelBtn.addEventListener("click", resetForm);
 searchInput.addEventListener("input", renderNotes);
+fab.addEventListener("click", function () {
+  resetForm();
+  openSheet();
+});
 
+// Tapping the dark area outside the editor closes it
+sheet.addEventListener("click", function (e) {
+  if (e.target === sheet) resetForm();
+});
 // Ctrl+Enter inside the note box saves it
 contentInput.addEventListener("keydown", function (e) {
   if (e.ctrlKey && e.key === "Enter") saveNote();
