@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 20px 15px;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+.editor {
+  margin-top: 10px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button.secondary {
+  background: #6b7280;
+}
+
+button.danger {
+  background: #dc2626;
+}
+
+.hidden {
+  display: none;
+}
+
+.note {
+  background: white;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.note h3 {
+  margin: 0 0 6px;
+}
+
+.note p {
+  margin: 0 0 8px;
+  white-space: pre-wrap;
+}
+
+.note small {
+  display: block;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.note .buttons button {
+  padding: 6px 12px;
+}
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+  margin-top: 30px;
+}
